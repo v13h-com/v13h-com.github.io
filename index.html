@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 · Toàn cảnh — TVS-PMS Ops Simulator</title>
+<link rel="icon" href="assets/tvs-logomark.svg">
+<link rel="stylesheet" href="assets/hud.css">
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+  <div id="hud"></div>
+  <noscript><p>Trang mô phỏng cần bật JavaScript.</p></noscript>
+
+  <div class="section-title"><span>// CHAPTERS</span><h2>Sáu chương vận hành</h2></div>
+  <div class="cards">
+    <a class="panel ccard" href="registry.html">
+      <div class="cc">01</div><h3>Khai báo dữ liệu gốc</h3><div class="en">Users · Registry · Bulk Import</div>
+      <p>Người dùng, vai trò, quyền nhóm danh mục; Entities, xếp hạng, Portfolios, Cash accounts; Assets qua maker-checker; nhập hàng loạt.</p>
+      <div class="tags"><span class="tag">admin</span><span class="tag">maker</span><span class="tag">checker</span><span class="tag">accountant</span><span class="tag">risk_management</span></div>
+    </a>
+    <a class="panel ccard" href="trading.html">
+      <div class="cc">02</div><h3>Nhập giao dịch</h3><div class="en">Trade Entry · Quote · What-If</div>
+      <p>BUY / SELL / REPO_SELL_PLEDGE / REVERSE_REPO_BUY; máy chủ định giá; phí và tài khoản chịu phí; What-If trước/sau; Submit; lý do bị từ chối.</p>
+      <div class="tags"><span class="tag">maker</span><span class="tag">/trade-entry</span></div>
+    </a>
+    <a class="panel ccard" href="control.html">
+      <div class="cc">03</div><h3>Kiểm soát hai người</h3><div class="en">Approvals · Settle · Blotter</div>
+      <p>Duyệt chạy lại mọi kiểm tra; thanh toán, SETTLEMENT_FAILED và thanh toán lại; Reverse bằng phiếu đối ứng; nhật ký append-only.</p>
+      <div class="tags"><span class="tag">checker</span><span class="tag">accountant</span><span class="tag">four-eyes</span></div>
+    </a>
+    <a class="panel ccard" href="limits.html">
+      <div class="cc">04</div><h3>Thiết lập &amp; giám sát hạn mức</h3><div class="en">Risk Limits · Exposure &amp; Limits</div>
+      <p>Hạn mức hai người; một bộ đo rủi ro; cảnh báo PRE_TRADE; cổng duyệt chặn khi vượt và tăng; Override có lý do; mức sàn thanh khoản; vi phạm EOD.</p>
+      <div class="tags"><span class="tag">risk_management</span><span class="tag">exco</span></div>
+    </a>
+    <a class="panel ccard" href="financing.html">
+      <div class="cc">05</div><h3>Tiền &amp; tài trợ</h3><div class="en">Cash · AR/AP · Facilities · Borrowing · Liquidity</div>
+      <p>Thu/chi, chuyển tiền giữa danh mục có người duyệt; công nợ; facility, cầm cố, giải ngân GNN, trả nợ; Lenders và Liquidity.</p>
+      <div class="tags"><span class="tag">accountant</span><span class="tag">maker</span><span class="tag">checker</span></div>
+    </a>
+    <a class="panel ccard" href="eod.html">
+      <div class="cc">06</div><h3>Chốt cuối ngày &amp; báo cáo</h3><div class="en">EOD Batch · Dashboard · Reports</div>
+      <p>10 bước chốt sổ: dồn tích, định giá, coupon/đáo hạn, NAV, hạn mức, đối chiếu, lưu trữ Parquet có checksum; Dashboard và Reports.</p>
+      <div class="tags"><span class="tag">system</span><span class="tag">admin</span><span class="tag">exco</span></div>
+    </a>
+  </div>
+
+  <div class="section-title"><span>// RBAC MATRIX</span><h2>Ai thấy màn hình nào, ai được ghi</h2></div>
+  <section class="panel" style="overflow-x:auto">
+    <div class="ph"><span class="id">SIDEBAR</span>Menu của ứng dụng theo vai trò<span class="r">● thấy màn hình · M maker · C checker · AC accountant · RK risk_management · EX exco · A admin</span></div>
+    <table class="matrix">
+      <thead><tr><th>Menu</th><th>M</th><th>C</th><th>AC</th><th>RK</th><th>EX</th><th>A</th><th style="text-align:left">Ai được ghi / thao tác</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Chỉ đọc</td></tr>
+        <tr><td>Positions</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Chỉ đọc</td></tr>
+        <tr><td>Trade Entry</td><td class="y">●</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">M, A: lập, Simulate, Submit, Cancel phiếu của mình</td></tr>
+        <tr><td>Blotter</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">C, A: Reverse phiếu đã thanh toán (không phải của mình)</td></tr>
+        <tr><td>Approvals</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">C, A: Approve/Reject · C, AC, A: Settle/Mark failed · RK: view only</td></tr>
+        <tr><td>Cash</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">AC: vốn, thu/chi, chuyển khoản · AC, C: duyệt chuyển giữa danh mục</td></tr>
+        <tr><td>Receivables &amp; Payables</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">AC: ghi, sửa, Settle, Close</td></tr>
+        <tr><td>Registry</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Entities: M, AC, A · Ratings: RK, A · Portfolios: M, A · Cash accounts: AC, A · Assets: M, A lập / C, A duyệt</td></tr>
+        <tr><td>Facilities</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">M, A: lập, cầm cố, giải chấp · C, A: duyệt</td></tr>
+        <tr><td>Borrowing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">M, A: giải ngân · C, A: duyệt · M, AC, A: Repay</td></tr>
+        <tr><td>Liquidity</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Chỉ đọc (What-If không ghi)</td></tr>
+        <tr><td>Exposure &amp; Limits</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Chỉ đọc · CSV</td></tr>
+        <tr><td>Risk Limits</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">RK, A: lập / duyệt (người khác) · RK: Override kèm lý do</td></tr>
+        <tr><td>Reports</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Chỉ đọc · CSV · xuất Registry .xlsx</td></tr>
+        <tr><td>Bulk Import</td><td class="y">●</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">M, A: tải lên, Commit, Discard</td></tr>
+        <tr><td>Users · Sessions · EOD Batch</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="n">·</td><td class="y">●</td><td style="text-align:left">A</td></tr>
+        <tr><td>Help</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td style="text-align:left">Hướng dẫn EN / VI</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="section-title"><span>// DAILY ROUTINE</span><h2>Một ngày làm việc trên hệ thống</h2></div>
+  <section class="panel timeline">
+    <div class="tl"><span class="w">Buổi sáng</span><span class="r">admin</span><span>Kiểm tra ở <b>EOD Batch</b> rằng lần chốt đêm qua thành công.</span></div>
+    <div class="tl"><span class="w">Buổi sáng</span><span class="r">accountant</span><span>Ở <b>Cash</b>, nạp tiền cho các tài khoản thanh toán trong ngày và giữ tài khoản phí đủ tiền; theo dõi khoản quá hạn ở <b>Receivables &amp; Payables</b>.</span></div>
+    <div class="tl"><span class="w">Buổi sáng</span><span class="r">risk_management</span><span>Xem <b>Risk Limits</b> để biết các vi phạm ghi nhận qua đêm.</span></div>
+    <div class="tl"><span class="w">Trước giao dịch</span><span class="r">maker, checker</span><span>Đăng ký và duyệt công cụ mới ở <b>Registry</b>.</span></div>
+    <div class="tl"><span class="w">Trong ngày</span><span class="r">maker</span><span><b>Simulate</b> rồi gửi duyệt phiếu ở <b>Trade Entry</b>.</span></div>
+    <div class="tl"><span class="w">Trong ngày</span><span class="r">checker</span><span>Duyệt hoặc từ chối ở <b>Approvals</b>, kể cả phiếu đáo hạn do lần chốt tạo ra.</span></div>
+    <div class="tl"><span class="w">Trong ngày</span><span class="r">checker, accountant</span><span>Thanh toán các phiếu đã duyệt đến hạn hôm nay.</span></div>
+    <div class="tl"><span class="w">23:59</span><span class="r">system</span><span>Chạy chốt ngày.</span></div>
+  </section>
+
+  <div class="section-title"><span>// HOW TO READ</span><h2>Cách đọc màn hình mô phỏng</h2></div>
+  <div class="cards">
+    <section class="panel"><div class="ph"><span class="id">MOD.01–03</span>Brief · Graph · Operator</div><p style="margin:0;color:var(--muted)">Bước đang chạy, vì sao, quy tắc ràng buộc; nút đang sáng trong knowledge graph là màn hình / bộ máy / sổ đang tham gia, hạt sáng chạy theo đường đi dữ liệu; ô Operator cho biết vai trò nào đang thao tác và chốt chặn bốn mắt.</p></section>
+    <section class="panel"><div class="ph"><span class="id">MOD.04–06</span>Pipeline · Live data · Modules</div><p style="margin:0;color:var(--muted)">Danh sách bước tự cuộn và có thanh tiến trình; bấm vào bước để nhảy tới. Module đổi trạng thái <span class="chip READY">READY</span> → <span class="chip ACTIVE">ACTIVE</span> → <span class="chip DONE">DONE</span>, hoặc <span class="chip ALERT">ALERT</span> khi bị chặn / thất bại.</p></section>
+    <section class="panel"><div class="ph"><span class="id">MOD.07–08</span>Terminal · Event stream</div><p style="margin:0;color:var(--muted)">Terminal gõ lại các lệnh và phản hồi tương ứng của máy chủ (route thật của ứng dụng); Event stream là dòng sự kiện / audit theo vai trò. Số liệu là minh hoạ, không phải sổ thật.</p></section>
+  </div>
+
+  <div class="footer">TVS-PMS · Ops Simulator — số liệu minh hoạ, không phải sổ thật · Space: tạm dừng · ← →: chuyển bước</div>
+</main>
+<script src="assets/hud.js"></script>
+<script src="assets/scene-overview.js"></script>
+</body>
+</html>
