@@ -5,7 +5,7 @@ window.GUIDE.roles.checker = {
   can: ["Duyệt hoặc từ chối phiếu giao dịch, kể cả phiếu đáo hạn do hệ thống tạo", "Duyệt tài sản, hạn mức tín dụng, khoản giải ngân", "Duyệt chuyển tiền giữa các danh mục", "Thanh toán phiếu đã duyệt", "Đảo phiếu đã thanh toán"],
   cannot: ["Nhập phiếu, khai báo dữ liệu", "Xử lý bất cứ mục nào do chính mình tạo, kể cả phiếu đối ứng khi bạn bấm Reverse", "Duyệt phiếu vượt hạn mức khi chưa có Override", "Ghi tiền ở Cash, ghi trả nợ vay"],
   daily: [
-    ["Đầu ngày", "Mở <b>Approvals</b>: xử lý phiếu đáo hạn do lần chốt đêm qua tạo ra", "maturity"],
+    ["Đầu ngày", "Mở <b>Approvals</b>: xử lý phiếu đáo hạn hệ thống vừa tạo cho hôm nay", "maturity"],
     ["Đầu ngày", "Duyệt tài sản mới để maker giao dịch được", "approve-asset"],
     ["Trong ngày", "Đối chiếu và duyệt phiếu", "approve-ticket"],
     ["Trong ngày", "Xem <b>Facilities</b>, <b>Borrowing</b> và <b>Cash</b>: các mục chờ duyệt ở đó không nằm trong Approvals", "approve-drawdown"],
@@ -17,20 +17,21 @@ window.GUIDE.roles.checker = {
       steps: [
         ["approve.queue", "Mở Approvals", "Mục đầu tiên là phiếu chờ duyệt. Kéo ngang bảng để xem đủ cột."],
         ["approve.row", "Đối chiếu với chứng từ gốc", "Danh mục, sổ, tài sản, chiều mua bán, số lượng, giá, ngày, tài khoản. So <b>Net</b> với xác nhận của đối tác."],
-        ["approve.queue", "Đọc cột Checks", "<b>Ready</b>: không vướng gì. Chữ đỏ: phiếu vượt hạn mức, <em>chưa duyệt được</em>. Liên hệ quản lý rủi ro hoặc trả lại maker."],
+        ["approve.queue", "Đọc cột Checks", "<b>Ready</b>: không vướng gì. Chữ đỏ: phiếu vượt hạn mức, <em>chưa duyệt được</em>. Liên hệ quản lý rủi ro hoặc trả lại maker. <b>Cash needed</b>: phiếu trả tiền ngày sau mà hôm nay chưa đủ tiền; vẫn duyệt được, nhưng hãy báo kế toán chuẩn bị tiền."],
         ["approve.approve", "Bấm Approve", "Hệ thống kiểm tra lại mọi thứ ngay lúc đó. Vị thế thay đổi ngay; tiền thì chưa."],
         ["approve.reject", "Hoặc bấm Reject", "Ghi lý do cụ thể để maker sửa đúng chỗ. Phiếu bị từ chối không dùng lại được."]
       ],
       tips: [["warn", "<b>Thứ tự duyệt có ý nghĩa</b>Giá vốn bình quân và lãi lỗ tính theo thứ tự duyệt. Có cả lệnh mua và lệnh bán cùng tài sản thì duyệt theo đúng thứ tự thực tế."]],
       then: "Kế toán hoặc checker thanh toán khi tiền chuyển." },
-    { id: "maturity", group: "Duyệt", title: "Duyệt phiếu đáo hạn", when: "một tài sản đáo hạn; lần chốt ngày đã tự tạo phiếu.", words: "tiền gửi đáo hạn cầm cố khoản vay",
+    { id: "maturity", group: "Duyệt", title: "Duyệt phiếu đáo hạn", when: "một tài sản đáo hạn hôm nay; hệ thống đã tự tạo phiếu từ đầu ngày.", words: "tiền gửi đáo hạn cầm cố khoản vay",
       steps: [
         ["approve.queue", "Tìm phiếu do System tạo", "Trong danh sách chờ duyệt ở Approvals. Nếu tài sản đang cầm cố, dòng đó nêu khoản vay nó bảo đảm."],
         ["approve.row", "Xác nhận với ngân hàng", "Ngân hàng đã trả tiền, hoặc đã tất toán tiền gửi để thu nợ? Chỉ duyệt khi có xác nhận."],
         ["approve.approve", "Bấm Approve", "Nếu khoản vay cũng đã đến hạn, tài sản được giải chấp tự động. Nếu khoản vay đến hạn <em>sau</em>, phiếu bị từ chối."],
-        ["approve.settle", "Thanh toán", "Bấm <b>Settle</b> (bạn hoặc kế toán). Tiền gốc vào tài khoản."]
+        ["approve.settle", "Thanh toán", "Bấm <b>Settle</b> (bạn hoặc kế toán). Tiền gốc và lãi đến hạn vào tài khoản."]
       ],
-      tips: [["", "<b>Tiền lãi</b>Lần chốt ngày đã hạch toán lãi riêng vào tài khoản nhận mặc định. Phiếu này chỉ là phần gốc."]],
+      tips: [["", "<b>Tiền lãi</b>Settle đúng ngày đáo hạn thì tiền lãi về cùng tiền gốc, ghi thành dòng riêng. Để sang hôm sau thì lần chốt ngày đã ghi lãi rồi."],
+        ["", "<b>Khoản vay đến hạn</b>Mục <em>Loans due</em> của Approvals liệt kê khoản vay phải trả hôm nay. Trả nợ không cần duyệt: maker hoặc kế toán ghi ở Borrowing."]],
       then: "Nhắc kế toán hoặc maker ghi trả nợ ở Borrowing, đúng ngày ngân hàng thu nợ." },
     { id: "approve-asset", group: "Duyệt", title: "Duyệt tài sản mới", when: "maker vừa khai báo hoặc sửa một tài sản.",
       steps: [
@@ -60,7 +61,7 @@ window.GUIDE.roles.checker = {
       ] },
     { id: "settle", group: "Sau khi duyệt", title: "Thanh toán phiếu", when: "tiền đã thực sự chuyển ở ngân hàng.",
       steps: [
-        ["approve.settling", "Approvals, mục Approved, waiting for settlement", "Kiểm tra cột Settlement là đúng ngày."],
+        ["approve.settling", "Approvals, mục Approved, waiting for settlement", "Kiểm tra cột Settlement. Phiếu chưa đến ngày thanh toán ghi <b>Settles on …</b> và chưa có nút Settle."],
         ["approve.settle", "Bấm Settle", "Tiền và phí rời hoặc vào tài khoản."],
         ["approve.failed", "Có trục trặc ở ngân hàng: Mark failed", "Ghi lý do. Vị thế giữ nguyên; bấm Settle lại khi xong."]
       ],

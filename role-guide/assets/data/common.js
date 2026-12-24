@@ -60,9 +60,9 @@ window.GUIDE = {
     { id: "matured", tab: "Tiền gửi cầm cố đáo hạn", title: "Tiền gửi đang cầm cố đáo hạn cùng ngày khoản vay",
       why: "Ngân hàng tất toán tiền gửi để thu nợ. Trên hệ thống: ghi nhận tiền gửi về trước, trả nợ sau.",
       steps: [
-        ["system", "Lần chốt ngày đáo hạn hạch toán lãi vào tài khoản nhận mặc định và tạo phiếu đáo hạn chờ duyệt."],
+        ["system", "Đầu ngày đáo hạn, hệ thống tạo phiếu đáo hạn chờ duyệt."],
         ["checker", "Xác nhận ngân hàng đã tất toán rồi duyệt phiếu đáo hạn. Hệ thống nêu khoản vay liên quan và tự giải chấp.", "checker/maturity"],
-        ["accountant", "Bấm Settle: tiền gốc vào tài khoản.", "accountant/settle"],
+        ["accountant", "Bấm Settle ngay trong ngày: tiền gốc và lãi vào tài khoản.", "accountant/settle"],
         ["accountant", "Vào Borrowing, chọn đúng ngày ngân hàng thu nợ, Work out amounts, Repay.", "accountant/repay"]
       ],
       notes: [["danger", "<b>Không trả nợ trước khi tiền gửi về</b>Tài khoản có thể không đủ và bị từ chối. Tiền vừa về là để trả ngân hàng, đừng dùng việc khác."],

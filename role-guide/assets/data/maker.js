@@ -20,6 +20,7 @@ window.GUIDE.roles.maker = {
         ["trade-quote.asset", "Chọn tài sản và đối tác", "Gõ vài chữ vào ô <b>Type to filter…</b> để lọc danh sách. Không thấy tài sản? Nó chưa được khai báo hoặc chưa được duyệt."],
         ["trade-quote.account", "Chọn tài khoản thanh toán", "Tiền sẽ ra hoặc vào tài khoản này khi thanh toán."],
         ["trade-quote.numbers", "Nhập ngày, số lượng, giá clean", "Giá là <em>số đồng cho một đơn vị</em>: 99,500, không phải 99.5. Ngày giao dịch không được ở tương lai và phải là ngày làm việc."],
+        ["trade-quote.settlement", "Kiểm tra ngày thanh toán", "<b>Settlement date</b> tự lấy theo ngày giao dịch. Nếu hôm nay giao dịch mà hôm sau mới trả tiền, chọn ngày đó. Lãi dồn tích tính đến ngày thanh toán, nên phải chọn đúng thì <b>Net cash</b> mới khớp."],
         ["trade-quote.fees", "Thêm phí và thuế nếu có", "Bấm <b>Add a fee or tax</b>, mỗi khoản một dòng, và chọn tài khoản chịu khoản đó."],
         ["trade-quote.quote", "Đối chiếu bảng Quote", "Bảng tự hiện khi đủ thông tin. So <b>Net cash</b>, <b>Accrued interest</b> và <b>Yield</b> với xác nhận giao dịch của đối tác. Lệch thì dừng lại tìm nguyên nhân."],
         ["trade-quote.simulate", "Bấm Simulate", "Hệ thống tính thử. Chưa ghi gì vào sổ, thử bao nhiêu lần cũng được."],

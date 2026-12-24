@@ -52,7 +52,7 @@ window.GUIDE.roles.accountant = {
       tips: [["warn", "<b>Một tài khoản ngân hàng thật = một tài khoản trên hệ thống</b>Các sổ HTM, FVTPL của cùng danh mục dùng chung tài khoản. Đừng mở riêng cho từng sổ."]] },
     { id: "settle", group: "Thanh toán", title: "Thanh toán phiếu đã duyệt", when: "ngân hàng xác nhận tiền đã chuyển.", words: "settle",
       steps: [
-        ["settle.settling", "Approvals, mục Approved, waiting for settlement", "Đối chiếu Net và ngày Settlement với chứng từ ngân hàng."],
+        ["settle.settling", "Approvals, mục Approved, waiting for settlement", "Đối chiếu Net và ngày Settlement với chứng từ ngân hàng. Phiếu ghi <b>Settles on …</b> là chưa đến ngày, chưa bấm được."],
         ["settle.settle", "Bấm Settle", "Phí chuyển từ tài khoản phí, rồi số tiền ròng ra hoặc vào tài khoản thanh toán."],
         ["settle.failed", "Ngân hàng báo lỗi: Mark failed", "Ghi lý do. Xử lý xong thì Settle lại."]
       ],
